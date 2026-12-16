@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c14; --bg-alt: #0f1119; --surface: #151823; --surface-2: #1b1e2b;
+      --border: #262a3a; --text: #f2f3f7; --text-muted: #9ca3b8;
+      --primary: #7c6cf6; --primary-2: #6253e8; --danger: #ef4444; --success: #22c55e; --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: var(--primary); }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, textarea, select {
+      font: inherit; color: var(--text); background: var(--bg-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; width: 100%; outline: none; transition: border-color .2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+    textarea { resize: vertical; min-height: 90px; }
+    input[type="color"] { padding: 4px; height: 42px; cursor: pointer; }
+    input[type="range"] { padding: 0; border: none; background: none; accent-color: var(--primary); }
+
+    .layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: var(--bg-alt); border-right: 1px solid var(--border); padding: 22px 14px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 4px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.05rem; padding: 0 10px 20px; }
+    .brand svg { color: var(--primary); }
+    .brand small { display: block; font-weight: 500; font-size: .72rem; color: var(--text-muted); }
+    .tab { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: var(--text-muted); text-align: left; font-weight: 500; transition: .2s; }
+    .tab:hover { background: var(--surface); color: var(--text); }
+    .tab.active { background: rgba(124,108,246,.12); color: var(--primary); }
+    .tab .count { margin-left: auto; font-size: .72rem; background: var(--surface-2); color: var(--text-muted); padding: 1px 8px; border-radius: 99px; }
+    .sidebar-foot { margin-top: auto; padding: 10px; font-size: .78rem; color: var(--text-muted); }
+    .sidebar-foot a { color: var(--text-muted); }
+
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 14px 28px; background: rgba(11,12,20,.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    }
+    .topbar h1 { font-size: 1.15rem; font-weight: 700; margin-right: auto; }
+    .status { font-size: .8rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+    .status.dirty::before { background: var(--warn); }
+    .status.saved::before { background: var(--success); }
+    .content { padding: 28px; max-width: 980px; width: 100%; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; font-weight: 600; font-size: .85rem; transition: .2s; white-space: nowrap; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #8b7cf8, var(--primary-2)); color: #fff; }
+    .btn-primary:hover:not(:disabled) { box-shadow: 0 8px 24px -8px rgba(124,108,246,.8); }
+    .btn-outline { border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); }
+    .btn-danger { color: var(--danger); border: 1px solid transparent; }
+    .btn-danger:hover { border-color: var(--danger); }
+    .icon-btn { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: var(--text-muted); border: 1px solid var(--border); }
+    .icon-btn:hover:not(:disabled) { color: var(--text); border-color: var(--primary); }
+    .icon-btn.del:hover { color: var(--danger); border-color: var(--danger); }
+    .icon-btn:disabled { opacity: .35; cursor: default; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+    .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .card-head h3 { font-size: .98rem; font-weight: 600; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-head .idx { font-size: .75rem; color: var(--text-muted); background: var(--surface-2); border-radius: 6px; padding: 2px 8px; }
+    .section-intro { color: var(--text-muted); margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: .78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+    .field .hint { font-size: .75rem; color: var(--text-muted); }
+    .range-row { display: flex; align-items: center; gap: 12px; }
+    .range-row output { min-width: 42px; text-align: right; font-weight: 600; color: var(--primary); }
+    .img-row { display: flex; gap: 12px; align-items: flex-start; }
+    .img-row .thumb { width: 84px; height: 64px; border-radius: 8px; background: var(--bg-alt) center/cover no-repeat; border: 1px solid var(--border); flex-shrink: 0; }
+    .img-row .stack { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .upload-btn { position: relative; overflow: hidden; align-self: flex-start; }
+    .upload-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .add-row { display: flex; justify-content: center; }
+    .add-row .btn { border: 1px dashed var(--border); width: 100%; justify-content: center; padding: 14px; color: var(--text-muted); }
+    .add-row .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .alert { border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; font-size: .88rem; border: 1px solid; }
+    .alert.info { background: rgba(124,108,246,.08); border-color: rgba(124,108,246,.3); }
+    .alert.warn { background: rgba(245,158,11,.08); border-color: rgba(245,158,11,.35); }
+    .alert ol { margin: 8px 0 0 18px; }
+    .alert code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font-size: .82rem; }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 50; max-width: 380px;
+      background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      padding: 12px 16px; border-radius: 10px; box-shadow: 0 20px 40px -10px rgba(0,0,0,.6);
+      transform: translateY(20px); opacity: 0; transition: .3s; pointer-events: none;
+    }
+    .toast.show { transform: none; opacity: 1; }
+    .toast.error { border-left-color: var(--danger); }
+    .toast.success { border-left-color: var(--success); }
+
+    .menu-toggle { display: none; }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; left: -260px; width: 240px; z-index: 30; transition: left .3s; }
+      .sidebar.open { left: 0; }
+      .menu-toggle { display: grid; }
+      .grid { grid-template-columns: 1fr; }
+      .content, .topbar { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <svg width="24" height="18" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 1 10l6 6M19 4l6 6-6 6M15 1l-4 18"/></svg>
+        <div>Admin Panel<small>Portfolio content</small></div>
+      </div>
+      <nav id="tabs"></nav>
+      <div class="sidebar-foot"><a href="index.html" target="_blank">↗ Open live site</a></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+        <h1 id="pageTitle">Settings</h1>
+        <span class="status" id="status">Loading…</span>
+        <button class="btn btn-outline" id="previewBtn" title="Open the site with your unsaved changes">Preview</button>
+        <button class="btn btn-outline" id="downloadBtn" title="Download content.json">Download JSON</button>
+        <button class="btn btn-primary" id="saveBtn">Save &amp; Publish</button>
+      </header>
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ================= Config & schema ================= */
+    const ICON_OPTIONS = ['code', 'check', 'users', 'award', 'monitor', 'server', 'database', 'activity', 'cloud', 'mobile', 'pen', 'layers', 'star', 'coffee'];
+
+    const SECTIONS = {
+      settings: { label: 'Settings', icon: '⚙' },
+      profile: {
+        label: 'Profile', icon: '👤', type: 'object',
+        intro: 'Your name, hero text, photo and contact details.',
+        fields: [
+          { key: 'firstName', label: 'First name' },
+          { key: 'lastName', label: 'Last name (highlighted)' },
+          { key: 'brandA', label: 'Logo text' },
+          { key: 'brandB', label: 'Logo text (highlighted)' },
+          { key: 'greeting', label: 'Greeting pill' },
+          { key: 'role', label: 'Role / headline' },
+          { key: 'lead', label: 'Hero intro', type: 'textarea', full: true },
+          { key: 'about', label: 'About me', type: 'textarea', full: true },
+          { key: 'photo', label: 'Hero photo', type: 'image', full: true, hint: 'A PNG with a transparent background looks best.' },
+          { key: 'cv', label: 'CV file', type: 'file', accept: '.pdf', full: true },
+          { key: 'location', label: 'Location' },
+          { key: 'email', label: 'Email', type: 'email' },
+          { key: 'whatsapp', label: 'WhatsApp number', hint: 'International format without + or 0, e.g. 6281234567890' },
+          { key: 'whatsappDisplay', label: 'WhatsApp (shown on page)' },
+          { key: 'instagram', label: 'Instagram URL', type: 'url' },
+          { key: 'github', label: 'GitHub URL', type: 'url', hint: 'Leave empty to hide' },
+          { key: 'linkedin', label: 'LinkedIn URL', type: 'url', hint: 'Leave empty to hide' },
+          { key: 'contactTitle', label: 'Contact title' },
+          { key: 'contactText', label: 'Contact text', type: 'textarea', full: true }
+        ]
+      },
+      texts: {
+        label: 'Section texts', icon: '✎', type: 'object',
+        intro: 'Subtitles shown under each section heading.',
+        fields: [
+          { key: 'experienceSub', label: 'Experience subtitle', type: 'textarea', full: true },
+          { key: 'servicesSub', label: 'Services subtitle', type: 'textarea', full: true },
+          { key: 'projectsSub', label: 'Projects subtitle', type: 'textarea', full: true },
+          { key: 'blogSub', label: 'Blog subtitle', type: 'textarea', full: true },
+          { key: 'blogViewAllUrl', label: '"View all posts" URL', type: 'url', full: true, hint: 'Use # or leave empty to hide the link' }
+        ]
+      },
+      stats: {
+        label: 'Stats', icon: '📊', type: 'list', titleKey: 'label',
+        intro: 'The first two items also appear as floating cards in the hero.',
+        empty: { value: 0, label: 'New stat', icon: 'star', color: '#7c6cf6' },
+        fields: [
+          { key: 'value', label: 'Number', type: 'number' },
+          { key: 'label', label: 'Label' },
+          { key: 'icon', label: 'Icon', type: 'select', options: ICON_OPTIONS },
+          { key: 'color', label: 'Color', type: 'color' }
+        ]
+      },
+      skills: {
+        label: 'Skills', icon: '⚡', type: 'list', titleKey: 'name',
+        empty: { name: 'New skill', icon: '?', color: '#7c6cf6', percent: 80 },
+        fields: [
+          { key: 'name', label: 'Skill name' },
+          { key: 'icon', label: 'Icon text', hint: '1–3 characters or an emoji' },
+          { key: 'color', label: 'Icon color', type: 'color' },
+          { key: 'percent', label: 'Level', type: 'range' }
+        ]
+      },
+      experience: {
+        label: 'Experience', icon: '💼', type: 'list', titleKey: 'title',
+        empty: { period: '', title: 'New experience', place: '', link: '', description: '' },
+        fields: [
+          { key: 'title', label: 'Title' },
+          { key: 'period', label: 'Period', hint: 'e.g. Jan 2024 – Mar 2025' },
+          { key: 'place', label: 'Place / company' },
+          { key: 'link', label: 'Link (optional)', type: 'url' },
+          { key: 'description', label: 'Description', type: 'textarea', full: true }
+        ]
+      },
+      services: {
+        label: 'Services', icon: '🛠', type: 'list', titleKey: 'title',
+        empty: { icon: 'code', title: 'New service', description: '' },
+        fields: [
+          { key: 'title', label: 'Title' },
+          { key: 'icon', label: 'Icon', type: 'select', options: ICON_OPTIONS },
+          { key: 'description', label: 'Description', type: 'textarea', full: true }
+        ]
+      },
+      projects: {
+        label: 'Projects', icon: '🗂', type: 'list', titleKey: 'title',
+        empty: { title: 'New project', stack: '', description: '', image: '', tag: 'Web Application', url: '' },
+        fields: [
+          { key: 'title', label: 'Title' },
+          { key: 'tag', label: 'Category tag' },
+          { key: 'stack', label: 'Tech stack' },
+          { key: 'url', label: 'Live demo URL (optional)', type: 'url' },
+          { key: 'description', label: 'Description', type: 'textarea', full: true },
+          { key: 'image', label: 'Screenshot', type: 'image', full: true }
+        ]
+      },
+      blog: {
+        label: 'Blog', icon: '📝', type: 'list', titleKey: 'title',
+        intro: 'Remove every post to hide the Blog section from the site.',
+        empty: () => ({ title: 'New post', excerpt: '', date: new Date().toISOString().slice(0, 10), readTime: '5 min read', category: '', url: '#', color: '#7c6cf6' }),
+        fields: [
+          { key: 'title', label: 'Title', full: true },
+          { key: 'excerpt', label: 'Excerpt', type: 'textarea', full: true },
+          { key: 'category', label: 'Category' },
+          { key: 'url', label: 'Article URL', type: 'url' },
+          { key: 'date', label: 'Date', type: 'date' },
+          { key: 'readTime', label: 'Read time' },
+          { key: 'color', label: 'Thumbnail color', type: 'color' }
+        ]
+      }
+    };
+
+    const CONFIG_KEY = 'portfolio-admin-config';
+    const DRAFT_KEY = 'portfolio-draft';
+    const CONTENT_PATH = 'content.json';
+    let config = Object.assign({ owner: 'Devoandroweb', repo: 'my-profile', branch: 'main', token: '' },
+      JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}'));
+    let data = null;
+    let sha = null;
+    let dirty = false;
+    let current = 'settings';
+    const localPreviews = {}; // path -> dataURL for images uploaded this session
+
+    /* ================= Utils ================= */
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let toastTimer;
+    function toast(msg, kind = '') {
+      const t = $('toast');
+      t.textContent = msg;
+      t.className = 'toast show ' + kind;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.className = 'toast', kind === 'error' ? 7000 : 3500);
+    }
+    function setStatus(text, cls = '') { const s = $('status'); s.textContent = text; s.className = 'status ' + cls; }
+    function markDirty() {
+      dirty = true;
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+      setStatus('Unsaved changes', 'dirty');
+    }
+    const utf8ToB64 = (str) => {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    };
+    const b64ToUtf8 = (b64) => {
+      const bin = atob(b64.replace(/\n/g, ''));
+      return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+    };
+    const hasToken = () => !!config.token;
+
+    /* ================= GitHub API ================= */
+    async function gh(path, opts = {}) {
+      const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(config.owner)}/${encodeURIComponent(config.repo)}${path ? '/' + path : ''}`, {
+        ...opts,
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${config.token}`,
+          'X-GitHub-Api-Version': '2022-11-28',
+          ...(opts.body ? { 'Content-Type': 'application/json' } : {})
+        }
+      });
+      if (!res.ok) {
+        let msg = `${res.status}`;
+        try { msg += ' ' + (await res.json()).message; } catch (e) {}
+        const err = new Error(msg); err.status = res.status; throw err;
+      }
+      return res.json();
+    }
+    const contentsUrl = (p) => `contents/${p.split('/').map(encodeURIComponent).join('/')}`;
+
+    async function ghGetSha(path) {
+      try {
+        const r = await gh(`${contentsUrl(path)}?ref=${encodeURIComponent(config.branch)}`);
+        return r.sha;
+      } catch (e) { if (e.status === 404) return null; throw e; }
+    }
+    async function ghPut(path, base64, message) {
+      const existing = await ghGetSha(path);
+      return gh(contentsUrl(path), {
+        method: 'PUT',
+        body: JSON.stringify({ message, content: base64, branch: config.branch, ...(existing ? { sha: existing } : {}) })
+      });
+    }
+
+    /* ================= Load / save ================= */
+    async function load() {
+      setStatus('Loading…');
+      let loaded = null;
+      if (hasToken()) {
+        try {
+          const r = await gh(`${contentsUrl(CONTENT_PATH)}?ref=${encodeURIComponent(config.branch)}`);
+          sha = r.sha;
+          loaded = JSON.parse(b64ToUtf8(r.content));
+        } catch (e) {
+          toast('Could not load from GitHub (' + e.message + '). Using the local copy.', 'error');
+        }
+      }
+      if (!loaded) {
+        try {
+          const res = await fetch(CONTENT_PATH, { cache: 'no-cache' });
+          loaded = await res.json();
+        } catch (e) {
+          toast('content.json could not be loaded. Open admin.html through a web server.', 'error');
+          loaded = { profile: {}, texts: {}, stats: [], skills: [], experience: [], services: [], projects: [], blog: [] };
+        }
+      }
+      data = loaded;
+
+      const draft = localStorage.getItem(DRAFT_KEY);
+      if (draft && draft !== JSON.stringify(data) && confirm('You have unsaved changes from a previous session. Restore them?')) {
+        data = JSON.parse(draft);
+        dirty = true;
+        setStatus('Unsaved changes (restored)', 'dirty');
+      } else {
+        localStorage.removeItem(DRAFT_KEY);
+        setStatus(hasToken() ? 'Synced with GitHub' : 'Not connected', hasToken() ? 'saved' : '');
+      }
+      renderTabs();
+      show(hasToken() ? 'profile' : 'settings');
+    }
+
+    async function save() {
+      if (!hasToken()) {
+        toast('Connect GitHub in Settings first, or use "Download JSON".', 'error');
+        show('settings');
+        return;
+      }
+      const btn = $('saveBtn');
+      btn.disabled = true; btn.textContent = 'Publishing…';
+      try {
+        const body = JSON.stringify(data, null, 2) + '\n';
+        const latest = await ghGetSha(CONTENT_PATH);
+        if (sha && latest && latest !== sha &&
+            !confirm('content.json was changed on GitHub since you loaded it. Overwrite those changes?')) return;
+        const r = await gh(contentsUrl(CONTENT_PATH), {
+          method: 'PUT',
+          body: JSON.stringify({ message: 'Update portfolio content via admin panel', content: utf8ToB64(body), branch: config.branch, ...(latest ? { sha: latest } : {}) })
+        });
+        sha = r.content.sha;
+        dirty = false;
+        localStorage.removeItem(DRAFT_KEY);
+        setStatus('Published', 'saved');
+        toast('Saved! GitHub Pages usually updates the live site within 1–2 minutes.', 'success');
+      } catch (e) {
+        toast('Save failed: ' + e.message, 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Save & Publish';
+      }
+    }
+
+    async function uploadFile(file, folder) {
+      if (!hasToken()) throw new Error('Connect GitHub in Settings to upload files.');
+      if (file.size > 20 * 1024 * 1024) throw new Error('File is larger than 20 MB.');
+      const clean = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-');
+      const path = folder ? `${folder}/${clean}` : clean;
+      const dataUrl = await new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(fr.result);
+        fr.onerror = reject;
+        fr.readAsDataURL(file);
+      });
+      await ghPut(path, dataUrl.split(',')[1], `Upload ${path} via admin panel`);
+      if (file.type.startsWith('image/')) localPreviews[path] = dataUrl;
+      return path;
+    }
+
+    /* ================= Rendering ================= */
+    function renderTabs() {
+      $('tabs').innerHTML = Object.entries(SECTIONS).map(([key, s]) => {
+        const count = s.type === 'list' && data ? `<span class="count">${(data[key] || []).length}</span>` : '';
+        return `<button class="tab${key === current ? ' active' : ''}" data-tab="${key}"><span>${s.icon}</span>${s.label}${count}</button>`;
+      }).join('');
+    }
+
+    function show(key) {
+      current = key;
+      $('pageTitle').textContent = SECTIONS[key].label;
+      $('sidebar').classList.remove('open');
+      renderTabs();
+      const c = $('content');
+      if (key === 'settings') c.innerHTML = settingsHtml();
+      else if (SECTIONS[key].type === 'object') c.innerHTML = objectHtml(key);
+      else c.innerHTML = listHtml(key);
+      window.scrollTo(0, 0);
+    }
+
+    function settingsHtml() {
+      const connected = hasToken();
+      return `
+        <div class="alert ${connected ? 'info' : 'warn'}">
+          <strong>${connected ? '✓ Connected to GitHub' : 'Not connected'}</strong><br>
+          This site is static (GitHub Pages), so the admin panel saves your content by committing <code>content.json</code>
+          and uploaded files straight to your GitHub repository. To connect:
+          <ol>
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained personal access tokens</a>.</li>
+            <li>Repository access: <em>Only select repositories</em> → choose <code>${esc(config.repo)}</code>.</li>
+            <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong>.</li>
+            <li>Generate the token and paste it below.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Repository</h3></div>
+          <div class="grid">
+            <div class="field"><label>Owner</label><input data-cfg="owner" value="${esc(config.owner)}"></div>
+            <div class="field"><label>Repository</label><input data-cfg="repo" value="${esc(config.repo)}"></div>
+            <div class="field"><label>Branch</label><input data-cfg="branch" value="${esc(config.branch)}"></div>
+            <div class="field"><label>Access token</label><input data-cfg="token" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(config.token)}">
+              <span class="hint">Stored only in this browser (localStorage). Never put it in the code.</span></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+            <button class="btn btn-primary" data-action="connect">${connected ? 'Reconnect & reload' : 'Connect'}</button>
+            ${connected ? '<button class="btn btn-danger" data-action="disconnect">Disconnect</button>' : ''}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Without GitHub</h3></div>
+          <p class="section-intro" style="margin:0">You can still edit everything here, then click <strong>Download JSON</strong> and replace
+          <code>content.json</code> in the project by hand. Use <strong>Preview</strong> to see changes before publishing.</p>
+        </div>`;
+    }
+
+    function fieldHtml(f, value, path) {
+      const id = 'f_' + path.replace(/\W/g, '_');
+      const common = `id="${id}" data-path="${esc(path)}"`;
+      let input;
+      switch (f.type) {
+        case 'textarea':
+          input = `<textarea ${common}>${esc(value)}</textarea>`; break;
+        case 'select':
+          input = `<select ${common}>${f.options.map(o => `<option${o === value ? ' selected' : ''}>${o}</option>`).join('')}</select>`; break;
+        case 'range':
+          input = `<div class="range-row"><input type="range" min="0" max="100" ${common} value="${Number(value) || 0}"><output>${Number(value) || 0}%</output></div>`; break;
+        case 'image': {
+          const src = localPreviews[value] || (value ? value.split('/').map(encodeURIComponent).join('/') : '');
+          input = `<div class="img-row">
+              <div class="thumb" style="${src ? `background-image:url('${esc(src)}')` : ''}"></div>
+              <div class="stack">
+                <input ${common} value="${esc(value)}" placeholder="images/file.png">
+                <span class="btn btn-outline upload-btn">Upload image<input type="file" accept="image/*" data-upload="${esc(path)}" data-folder="images"></span>
+              </div></div>`;
+          break;
+        }
+        case 'file':
+          input = `<div class="stack" style="display:flex;flex-direction:column;gap:8px">
+              <input ${common} value="${esc(value)}">
+              <span class="btn btn-outline upload-btn">Upload file<input type="file" accept="${esc(f.accept || '*')}" data-upload="${esc(path)}" data-folder=""></span>
+            </div>`;
+          break;
+        default:
+          input = `<input type="${f.type || 'text'}" ${common} value="${esc(value)}">`;
+      }
+      return `<div class="field${f.full ? ' full' : ''}"><label for="${id}">${esc(f.label)}</label>${input}${f.hint ? `<span class="hint">${esc(f.hint)}</span>` : ''}</div>`;
+    }
+
+    function objectHtml(key) {
+      const s = SECTIONS[key];
+      const obj = data[key] = data[key] || {};
+      return `${s.intro ? `<p class="section-intro">${esc(s.intro)}</p>` : ''}
+        <div class="card"><div class="grid">${s.fields.map(f => fieldHtml(f, obj[f.key] ?? '', `${key}.${f.key}`)).join('')}</div></div>`;
+    }
+
+    function listHtml(key) {
+      const s = SECTIONS[key];
+      const list = data[key] = data[key] || [];
+      const items = list.map((item, i) => `
+        <div class="card">
+          <div class="card-head">
+            <span class="idx">#${i + 1}</span>
+            <h3 data-title="${key}.${i}">${esc(item[s.titleKey] || 'Untitled')}</h3>
+            <button class="icon-btn" title="Move up" data-move="${key}.${i}.-1" ${i === 0 ? 'disabled' : ''}>↑</button>
+            <button class="icon-btn" title="Move down" data-move="${key}.${i}.1" ${i === list.length - 1 ? 'disabled' : ''}>↓</button>
+            <button class="icon-btn del" title="Delete" data-del="${key}.${i}">✕</button>
+          </div>
+          <div class="grid">${s.fields.map(f => fieldHtml(f, item[f.key] ?? '', `${key}.${i}.${f.key}`)).join('')}</div>
+        </div>`).join('');
+      return `${s.intro ? `<p class="section-intro">${esc(s.intro)}</p>` : ''}${items}
+        <div class="add-row"><button class="btn" data-add="${key}">+ Add ${esc(s.label.toLowerCase().replace(/s$/, ''))}</button></div>`;
+    }
+
+    /* ================= Data binding ================= */
+    function setByPath(path, value) {
+      const parts = path.split('.');
+      let obj = data;
+      for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
+      obj[parts.at(-1)] = value;
+    }
+    function fieldFor(path) {
+      const parts = path.split('.');
+      return SECTIONS[parts[0]].fields.find(f => f.key === parts.at(-1));
+    }
+
+    $('content').addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.dataset.cfg) return;
+      const path = el.dataset.path;
+      if (!path) return;
+      const f = fieldFor(path);
+      let v = el.value;
+      if (f && (f.type === 'number' || f.type === 'range')) v = Number(v) || 0;
+      setByPath(path, v);
+      if (f && f.type === 'range') el.nextElementSibling.textContent = v + '%';
+      if (f && f.type === 'image') {
+        const thumb = el.closest('.img-row').querySelector('.thumb');
+        const src = localPreviews[v] || v.split('/').map(encodeURIComponent).join('/');
+        thumb.style.backgroundImage = v ? `url('${src}')` : '';
+      }
+      const parts = path.split('.');
+      if (SECTIONS[parts[0]].type === 'list' && SECTIONS[parts[0]].titleKey === parts[2]) {
+        const h = document.querySelector(`[data-title="${parts[0]}.${parts[1]}"]`);
+        if (h) h.textContent = v || 'Untitled';
+      }
+      markDirty();
+    });
+
+    $('content').addEventListener('change', async (e) => {
+      const el = e.target;
+      if (el.dataset.cfg) {
+        config[el.dataset.cfg] = el.value.trim();
+        return;
+      }
+      if (el.dataset.upload !== undefined && el.files && el.files[0]) {
+        const label = el.parentElement;
+        const original = label.firstChild.textContent;
+        label.firstChild.textContent = 'Uploading…';
+        try {
+          const path = await uploadFile(el.files[0], el.dataset.folder);
+          setByPath(el.dataset.upload, path);
+          markDirty();
+          show(current);
+          toast(`Uploaded ${path}. Click "Save & Publish" to use it on the site.`, 'success');
+        } catch (err) {
+          toast('Upload failed: ' + err.message, 'error');
+          label.firstChild.textContent = original;
+        }
+        el.value = '';
+      }
+    });
+
+    $('content').addEventListener('click', async (e) => {
+      const t = e.target.closest('button');
+      if (!t) return;
+      if (t.dataset.add) {
+        const s = SECTIONS[t.dataset.add];
+        const empty = typeof s.empty === 'function' ? s.empty() : JSON.parse(JSON.stringify(s.empty));
+        data[t.dataset.add].push(empty);
+        markDirty(); show(current); renderTabs();
+        window.scrollTo(0, document.body.scrollHeight);
+      } else if (t.dataset.del) {
+        const [key, i] = t.dataset.del.split('.');
+        const name = data[key][i][SECTIONS[key].titleKey] || 'this item';
+        if (!confirm(`Delete "${name}"?`)) return;
+        data[key].splice(+i, 1);
+        markDirty(); show(current);
+      } else if (t.dataset.move) {
+        const [key, i, d] = t.dataset.move.split('.');
+        const a = +i, b = a + +d;
+        const list = data[key];
+        [list[a], list[b]] = [list[b], list[a]];
+        markDirty(); show(current);
+      } else if (t.dataset.action === 'connect') {
+        document.querySelectorAll('[data-cfg]').forEach(inp => config[inp.dataset.cfg] = inp.value.trim());
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+        if (!config.token) { toast('Paste a token first.', 'error'); return; }
+        try {
+          const repo = await gh('');
+          if (!repo.permissions || !repo.permissions.push) throw new Error('Token has no write access to this repository.');
+          toast(`Connected to ${repo.full_name}`, 'success');
+          if (dirty && !confirm('Reload content from GitHub? Unsaved changes will be kept as a draft you can restore.')) { show('settings'); return; }
+          await load();
+        } catch (err) {
+          toast('Connection failed: ' + err.message, 'error');
+        }
+      } else if (t.dataset.action === 'disconnect') {
+        config.token = '';
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+        sha = null;
+        setStatus('Not connected');
+        show('settings');
+      }
+    });
+
+    $('tabs').addEventListener('click', (e) => {
+      const t = e.target.closest('[data-tab]');
+      if (t) show(t.dataset.tab);
+    });
+    $('menuToggle').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+    $('saveBtn').addEventListener('click', save);
+    $('previewBtn').addEventListener('click', () => {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+      window.open('index.html?preview=1', '_blank');
+    });
+    $('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'content.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+    load();
+  </script>
+</body>
+</html>
