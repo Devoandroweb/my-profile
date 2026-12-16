@@ -820,6 +820,24 @@
       onScroll();
     }
 
+    /* ---------- Image fallback ----------
+       Files uploaded from the admin panel are committed right away, but GitHub Pages
+       needs 1–2 minutes to deploy them. Until then, load them straight from the repo. */
+    const RAW_BASE = (() => {
+      const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+      if (!m) return '';
+      const repo = location.pathname.split('/').filter(Boolean)[0];
+      return repo && !repo.includes('.') ? `https://raw.githubusercontent.com/${m[1]}/${repo}/main/` : '';
+    })();
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement) || img.dataset.fallback) return;
+      const src = img.getAttribute('src') || '';
+      if (!RAW_BASE || !src || /^(https?:|data:|blob:|\/)/i.test(src)) return;
+      img.dataset.fallback = '1';
+      img.src = RAW_BASE + src;
+    }, true);
+
     /* ---------- Load content ---------- */
     async function loadContent() {
       // Preview mode: admin panel stores an unsaved draft in localStorage

@@ -515,6 +515,16 @@
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const encPath = (p) => String(p || '').split('/').map(encodeURIComponent).join('/');
     const imgSrc = (p) => localPreviews[p] || encPath(p);
+    // Newly uploaded images are not on GitHub Pages until it redeploys (1–2 min):
+    // if a relative image fails to load, read it straight from the repository.
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement) || img.dataset.fallback || !session) return;
+      const src = img.getAttribute('src') || '';
+      if (!src || /^(https?:|data:|blob:|\/)/i.test(src)) return;
+      img.dataset.fallback = '1';
+      img.src = `https://raw.githubusercontent.com/${encodeURIComponent(session.owner)}/${encodeURIComponent(session.repo)}/${encPath(session.branch)}/${src}`;
+    }, true);
     const clone = (o) => JSON.parse(JSON.stringify(o));
 
     function toast(msg, kind = '') {
@@ -755,7 +765,14 @@
 
     async function uploadFile(file, folder) {
       if (file.size > 20 * 1024 * 1024) throw new Error('File is larger than 20 MB.');
-      const name = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-');
+      let name = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-');
+      // Give every image a unique name so a replaced photo never shows a cached old copy
+      // and two uploads with the same file name don't overwrite each other.
+      if (file.type.startsWith('image/')) {
+        const dot = name.lastIndexOf('.');
+        const base = dot > 0 ? name.slice(0, dot) : name, ext = dot > 0 ? name.slice(dot) : '';
+        name = `${base}-${Date.now().toString(36)}${ext}`;
+      }
       const path = folder ? `${folder}/${name}` : name;
       const dataUrl = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); });
       await putFile(path, dataUrl.split(',')[1], `Upload ${path} via admin panel`);
@@ -991,7 +1008,7 @@
         setByPath(el.dataset.upload, path);
         markDirty();
         show(current);
-        toast(`Uploaded ${path}. Publish to use it on the live site.`, 'success');
+        toast(`Uploaded ${path}. Click Publish — the live site shows it within 1–2 minutes.`, 'success');
       } catch (err) {
         label.innerHTML = html;
         toast('Upload failed: ' + err.message, 'error');
