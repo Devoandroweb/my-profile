@@ -9,7 +9,7 @@
     "lead": "I build web applications with Laravel and React that don't just work, but are comfortable to use. Let's build something cool and useful together!",
     "about": "Hi! I'm a web developer who loves working with technology, especially in the world of Laravel and React. I'm used to building applications that not only run, but are also comfortable to use. I enjoy learning new things and always try to create cool and useful digital solutions.",
     "photo": "images/my-photo.png",
-    "cv": "cv_muhammad_fatkhur_rosidin_software_developer.pdf",
+    "cv": "Portofolio Fathur Rosidin.pdf",
     "location": "Malang, East Java, Indonesia",
     "email": "syafi.arrosyid@gmail.com",
     "whatsapp": "6281803319221",
@@ -70,7 +70,13 @@
       "name": "Figma",
       "icon": "F",
       "color": "#a259ff",
-      "percent": 50
+      "percent": 90
+    },
+    {
+      "name": "CSS3",
+      "icon": "CSS",
+      "color": "#4f8cff",
+      "percent": 90
     },
     {
       "name": "WordPress",
@@ -82,12 +88,6 @@
       "name": "SEO",
       "icon": "SEO",
       "color": "#22c55e",
-      "percent": 80
-    },
-    {
-      "name": "Golang",
-      "icon": "G",
-      "color": "#7c6cf6",
       "percent": 80
     }
   ],
@@ -199,6 +199,14 @@
       "image": "images/lelang.jpeg",
       "tag": "Web Application",
       "url": ""
+    },
+    {
+      "title": "Code Vault",
+      "stack": "Rust, Html, CSS",
+      "description": "Aplikasi desktop native untuk mencadangkan source code aplikasi, seluruh database (MySQL, PostgreSQL, Redis), dan incremental media sync ke harddisk lokal & cloud Google Drive.",
+      "image": "images/hero-preview.jpg",
+      "tag": "Desktop Application Multiplatform",
+      "url": "https://devoandroweb.github.io/code-vault-releases/"
     }
   ],
   "blog": [
