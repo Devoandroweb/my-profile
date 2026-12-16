@@ -1,7 +1,7 @@
 {
   "profile": {
-    "brandA": "Rossi",
-    "brandB": ".dev",
+    "brandA": "My",
+    "brandB": "Devo",
     "firstName": "Fatkhur",
     "lastName": "Rosidin",
     "greeting": "👋 Hello, I'm",
@@ -28,44 +28,212 @@
     "blogViewAllUrl": "#"
   },
   "stats": [
-    { "value": 4, "label": "Years Experience", "icon": "code", "color": "#7c6cf6" },
-    { "value": 120, "label": "Projects Completed", "icon": "check", "color": "#22c55e" },
-    { "value": 6, "label": "Clients & Companies", "icon": "users", "color": "#f59e0b" },
-    { "value": 10, "label": "Technologies", "icon": "award", "color": "#ec4899" }
+    {
+      "value": 4,
+      "label": "Years Experience",
+      "icon": "code",
+      "color": "#7c6cf6"
+    },
+    {
+      "value": 120,
+      "label": "Projects Completed",
+      "icon": "check",
+      "color": "#22c55e"
+    },
+    {
+      "value": 6,
+      "label": "Clients & Companies",
+      "icon": "users",
+      "color": "#f59e0b"
+    },
+    {
+      "value": 10,
+      "label": "Technologies",
+      "icon": "award",
+      "color": "#ec4899"
+    }
   ],
   "skills": [
-    { "name": "Laravel", "icon": "L", "color": "#ff2d20", "percent": 95 },
-    { "name": "React.js", "icon": "⚛", "color": "#61dafb", "percent": 85 },
-    { "name": "Figma", "icon": "F", "color": "#a259ff", "percent": 90 },
-    { "name": "CSS3", "icon": "CSS", "color": "#4f8cff", "percent": 90 },
-    { "name": "WordPress", "icon": "W", "color": "#3fa2d6", "percent": 70 },
-    { "name": "SEO", "icon": "SEO", "color": "#22c55e", "percent": 80 }
+    {
+      "name": "Laravel",
+      "icon": "L",
+      "color": "#ff2d20",
+      "percent": 95
+    },
+    {
+      "name": "React.js",
+      "icon": "⚛",
+      "color": "#61dafb",
+      "percent": 85
+    },
+    {
+      "name": "Figma",
+      "icon": "F",
+      "color": "#a259ff",
+      "percent": 50
+    },
+    {
+      "name": "CSS3",
+      "icon": "CSS",
+      "color": "#4f8cff",
+      "percent": 90
+    },
+    {
+      "name": "WordPress",
+      "icon": "W",
+      "color": "#3fa2d6",
+      "percent": 70
+    },
+    {
+      "name": "SEO",
+      "icon": "SEO",
+      "color": "#22c55e",
+      "percent": 80
+    },
+    {
+      "name": "Golang",
+      "icon": "G",
+      "color": "#7c6cf6",
+      "percent": 80
+    }
   ],
   "experience": [
-    { "period": "Jun 2024 – Mar 2025", "title": "Human Resource Management", "place": "Semarang", "link": "", "description": "Developed an employee attendance application for efficient tracking and management of attendance records, with real-time updates and reporting." },
-    { "period": "Mar 2024", "title": "Smart Parking Management System", "place": "Malang", "link": "", "description": "Built a parking system with slot monitoring, ticketing, payment integration and real-time reporting to optimize operations and reduce congestion." },
-    { "period": "May 2023 – Aug 2023", "title": "Premiair", "place": "Halim Perdanakusuma Airport, Jakarta", "link": "", "description": "Developed a flight scheduling application for efficient management of flight schedules and resources." },
-    { "period": "May 2022 – Jun 2022", "title": "Double Two Resto", "place": "Restaurant in Malang", "link": "https://doubletworesto.com", "description": "Developed a website for Double Two Resto, showcasing their menu and services to attract more customers." },
-    { "period": "Mar 2022 – Apr 2022", "title": "Malang Travel", "place": "Travel & Tour, Malang", "link": "", "description": "Built a travel and tour website with an intuitive platform for exploring and booking travel packages." },
-    { "period": "Apr 2021 – Jun 2021", "title": "Balai Lelang Start", "place": "Jakarta", "link": "", "description": "Developed an auction management system with real-time bidding, automated scheduling, participant management, bid tracking and reporting." }
+    {
+      "period": "Jun 2024 – Mar 2025",
+      "title": "Human Resource Management",
+      "place": "Semarang",
+      "link": "",
+      "description": "Developed an employee attendance application for efficient tracking and management of attendance records, with real-time updates and reporting."
+    },
+    {
+      "period": "Mar 2024",
+      "title": "Smart Parking Management System",
+      "place": "Malang",
+      "link": "",
+      "description": "Built a parking system with slot monitoring, ticketing, payment integration and real-time reporting to optimize operations and reduce congestion."
+    },
+    {
+      "period": "May 2023 – Aug 2023",
+      "title": "Premiair",
+      "place": "Halim Perdanakusuma Airport, Jakarta",
+      "link": "",
+      "description": "Developed a flight scheduling application for efficient management of flight schedules and resources."
+    },
+    {
+      "period": "May 2022 – Jun 2022",
+      "title": "Double Two Resto",
+      "place": "Restaurant in Malang",
+      "link": "https://doubletworesto.com",
+      "description": "Developed a website for Double Two Resto, showcasing their menu and services to attract more customers."
+    },
+    {
+      "period": "Mar 2022 – Apr 2022",
+      "title": "Malang Travel",
+      "place": "Travel & Tour, Malang",
+      "link": "",
+      "description": "Built a travel and tour website with an intuitive platform for exploring and booking travel packages."
+    },
+    {
+      "period": "Apr 2021 – Jun 2021",
+      "title": "Balai Lelang Start",
+      "place": "Jakarta",
+      "link": "",
+      "description": "Developed an auction management system with real-time bidding, automated scheduling, participant management, bid tracking and reporting."
+    }
   ],
   "services": [
-    { "icon": "code", "title": "Web Development", "description": "Full web applications built with Laravel, from admin panels to customer-facing sites." },
-    { "icon": "monitor", "title": "Frontend React", "description": "Responsive, interactive interfaces with React, Inertia.js and jQuery." },
-    { "icon": "server", "title": "Backend Engineering", "description": "REST APIs, business logic, PDF & file handling (Dompdf, FilePond) and Excel automation." },
-    { "icon": "database", "title": "Database & Optimization", "description": "Database design and query tuning to keep applications fast as data grows." },
-    { "icon": "activity", "title": "Real-time Integration", "description": "Live features with Firebase and WebSocket, plus third-party API integration." },
-    { "icon": "cloud", "title": "Server & Deployment", "description": "Hosting and server management with cPanel and Nginx, from setup to going live." }
+    {
+      "icon": "code",
+      "title": "Web Development",
+      "description": "Full web applications built with Laravel, from admin panels to customer-facing sites."
+    },
+    {
+      "icon": "monitor",
+      "title": "Frontend React",
+      "description": "Responsive, interactive interfaces with React, Inertia.js and jQuery."
+    },
+    {
+      "icon": "server",
+      "title": "Backend Engineering",
+      "description": "REST APIs, business logic, PDF & file handling (Dompdf, FilePond) and Excel automation."
+    },
+    {
+      "icon": "database",
+      "title": "Database & Optimization",
+      "description": "Database design and query tuning to keep applications fast as data grows."
+    },
+    {
+      "icon": "activity",
+      "title": "Real-time Integration",
+      "description": "Live features with Firebase and WebSocket, plus third-party API integration."
+    },
+    {
+      "icon": "cloud",
+      "title": "Server & Deployment",
+      "description": "Hosting and server management with cPanel and Nginx, from setup to going live."
+    }
   ],
   "projects": [
-    { "title": "Human Resource Management", "stack": "Laravel, React", "description": "Employee attendance and HR management with real-time reporting.", "image": "images/mc-hrm-desktop.png", "tag": "Web Application", "url": "" },
-    { "title": "HRM Mobile", "stack": "Mobile companion app", "description": "Mobile attendance app so employees can check in from anywhere.", "image": "images/mc-hrm-mobile.png", "tag": "Mobile Application", "url": "" },
-    { "title": "Smart Integrated Parking", "stack": "Laravel, Real-time", "description": "Parking slot monitoring, ticketing and payment integration.", "image": "images/mc-parking-desktop.png", "tag": "Web Application", "url": "" },
-    { "title": "Balai Lelang Start", "stack": "Laravel, WebSocket", "description": "Auction management with real-time bidding and reporting.", "image": "images/lelang.jpeg", "tag": "Web Application", "url": "" }
+    {
+      "title": "Human Resource Management",
+      "stack": "Laravel, React",
+      "description": "Employee attendance and HR management with real-time reporting.",
+      "image": "images/mc-hrm-desktop.png",
+      "tag": "Web Application",
+      "url": ""
+    },
+    {
+      "title": "HRM Mobile",
+      "stack": "Mobile companion app",
+      "description": "Mobile attendance app so employees can check in from anywhere.",
+      "image": "images/mc-hrm-mobile.png",
+      "tag": "Mobile Application",
+      "url": ""
+    },
+    {
+      "title": "Smart Integrated Parking",
+      "stack": "Laravel, Real-time",
+      "description": "Parking slot monitoring, ticketing and payment integration.",
+      "image": "images/mc-parking-desktop.png",
+      "tag": "Web Application",
+      "url": ""
+    },
+    {
+      "title": "Balai Lelang Start",
+      "stack": "Laravel, WebSocket",
+      "description": "Auction management with real-time bidding and reporting.",
+      "image": "images/lelang.jpeg",
+      "tag": "Web Application",
+      "url": ""
+    }
   ],
   "blog": [
-    { "title": "Building an Employee Attendance System with Laravel", "excerpt": "How I designed real-time attendance tracking and reporting for an HR application.", "date": "2025-11-20", "readTime": "6 min read", "category": "Laravel", "url": "#", "color": "#ff6b5b" },
-    { "title": "Laravel + React with Inertia.js: A Practical Setup", "excerpt": "Building modern single-page experiences without maintaining a separate API.", "date": "2025-09-08", "readTime": "5 min read", "category": "React", "url": "#", "color": "#3fb6e0" },
-    { "title": "Real-time Bidding with WebSocket: Lessons from an Auction App", "excerpt": "Keeping bids in sync across many users without overloading the server.", "date": "2025-07-14", "readTime": "7 min read", "category": "Real-time", "url": "#", "color": "#2b8a6e" }
+    {
+      "title": "Building an Employee Attendance System with Laravel",
+      "excerpt": "How I designed real-time attendance tracking and reporting for an HR application.",
+      "date": "2025-11-20",
+      "readTime": "6 min read",
+      "category": "Laravel",
+      "url": "#",
+      "color": "#ff6b5b"
+    },
+    {
+      "title": "Laravel + React with Inertia.js: A Practical Setup",
+      "excerpt": "Building modern single-page experiences without maintaining a separate API.",
+      "date": "2025-09-08",
+      "readTime": "5 min read",
+      "category": "React",
+      "url": "#",
+      "color": "#3fb6e0"
+    },
+    {
+      "title": "Real-time Bidding with WebSocket: Lessons from an Auction App",
+      "excerpt": "Keeping bids in sync across many users without overloading the server.",
+      "date": "2025-07-14",
+      "readTime": "7 min read",
+      "category": "Real-time",
+      "url": "#",
+      "color": "#2b8a6e"
+    }
   ]
 }
