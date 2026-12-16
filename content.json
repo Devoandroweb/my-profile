@@ -9,7 +9,7 @@
     "lead": "I build web applications with Laravel and React that don't just work, but are comfortable to use. Let's build something cool and useful together!",
     "about": "Hi! I'm a web developer who loves working with technology, especially in the world of Laravel and React. I'm used to building applications that not only run, but are also comfortable to use. I enjoy learning new things and always try to create cool and useful digital solutions.",
     "photo": "images/my-photo.png",
-    "cv": "Portofolio Fathur Rosidin.pdf",
+    "cv": "cv_muhammad_fatkhur_rosidin_software_developer.pdf",
     "location": "Malang, East Java, Indonesia",
     "email": "syafi.arrosyid@gmail.com",
     "whatsapp": "6281803319221",
@@ -70,13 +70,7 @@
       "name": "Figma",
       "icon": "F",
       "color": "#a259ff",
-      "percent": 90
-    },
-    {
-      "name": "CSS3",
-      "icon": "CSS",
-      "color": "#4f8cff",
-      "percent": 90
+      "percent": 50
     },
     {
       "name": "WordPress",
@@ -88,6 +82,12 @@
       "name": "SEO",
       "icon": "SEO",
       "color": "#22c55e",
+      "percent": 80
+    },
+    {
+      "name": "Golang",
+      "icon": "G",
+      "color": "#7c6cf6",
       "percent": 80
     }
   ],
@@ -202,11 +202,11 @@
     },
     {
       "title": "Code Vault",
-      "stack": "Rust, Html, CSS",
+      "stack": "Rust, HTML, CSS, Sqlite3",
       "description": "Native desktop application to backup application source code, entire database (MySQL, PostgreSQL, Redis), and incremental media sync to local hard disk & Google Drive cloud.",
-      "image": "images/hero-preview.jpg",
+      "image": "images/hero-preview-mxq6jzcv.jpg",
       "tag": "Desktop Application",
-      "url": "https://devoandroweb.github.io/code-vault-releases/"
+      "url": ""
     }
   ],
   "blog": [
