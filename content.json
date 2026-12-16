@@ -169,6 +169,14 @@
   ],
   "projects": [
     {
+      "title": "Code Vault",
+      "stack": "Rust, Html, CSS",
+      "description": "Aplikasi desktop native untuk mencadangkan source code aplikasi, seluruh database (MySQL, PostgreSQL, Redis), dan incremental media sync ke harddisk lokal & cloud Google Drive.",
+      "image": "images/hero-preview.jpg",
+      "tag": "Desktop Application",
+      "url": "https://devoandroweb.github.io/code-vault-releases/"
+    },
+    {
       "title": "Human Resource Management",
       "stack": "Laravel, React",
       "description": "Employee attendance and HR management with real-time reporting.",
@@ -199,14 +207,6 @@
       "image": "images/lelang.jpeg",
       "tag": "Web Application",
       "url": ""
-    },
-    {
-      "title": "Code Vault",
-      "stack": "Rust, Html, CSS",
-      "description": "Aplikasi desktop native untuk mencadangkan source code aplikasi, seluruh database (MySQL, PostgreSQL, Redis), dan incremental media sync ke harddisk lokal & cloud Google Drive.",
-      "image": "images/hero-preview.jpg",
-      "tag": "Desktop Application Multiplatform",
-      "url": "https://devoandroweb.github.io/code-vault-releases/"
     }
   ],
   "blog": [
