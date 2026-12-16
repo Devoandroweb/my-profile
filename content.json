@@ -205,7 +205,7 @@
       "stack": "Rust, Html, CSS",
       "description": "Aplikasi desktop native untuk mencadangkan source code aplikasi, seluruh database (MySQL, PostgreSQL, Redis), dan incremental media sync ke harddisk lokal & cloud Google Drive.",
       "image": "images/hero-preview.jpg",
-      "tag": "Desktop Application Multiplatform",
+      "tag": "Desktop Application",
       "url": "https://devoandroweb.github.io/code-vault-releases/"
     }
   ],
